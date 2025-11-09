@@ -268,8 +268,13 @@ static int ax88179a_set_coalesce(struct net_device *netdev,
 }
 
 #ifdef ENABLE_PTP_FUNC
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+static int ax88179a_set_wol_get_ts_info
+(struct net_device *dev, struct kernel_ethtool_ts_info *info)
+#else
 static int ax88179a_set_wol_get_ts_info
 (struct net_device *dev, struct ethtool_ts_info *info)
+#endif
 {
 	struct ax_device *axdev = (struct ax_device *)netdev_priv(dev);
 	struct ax_ptp_cfg *ptp_cfg = axdev->ptp_cfg;
